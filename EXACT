@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Jarvis AI</title>
+</head>
+<body style="background:black; color:lime; text-align:center;">
+
+<h1>JARVIS</h1>
+<button onclick="start()">🎤 Start</button>
+
+<p id="output"></p>
+
+<script>
+function start(){
+  let recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+  recognition.lang = "hi-IN";
+
+  recognition.onresult = function(event){
+    let text = event.results[0][0].transcript;
+    document.getElementById("output").innerText = text;
+    speak(text);
+  }
+
+  recognition.start();
+}
+
+function speak(msg){
+  let speech = new SpeechSynthesisUtterance("Aapne bola " + msg);
+  speech.lang = "hi-IN";
+  window.speechSynthesis.speak(speech);
+}
+</script>
+
+</body>
+</html>
